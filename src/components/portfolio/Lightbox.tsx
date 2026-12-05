@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import styles from './Lightbox.module.css';
 
 interface LightboxProps {
@@ -81,7 +82,7 @@ const Lightbox: React.FC<LightboxProps> = ({
     }
   };
 
-  return (
+  return createPortal(
     <div 
       className={`${styles.lightboxModal} ${isOpen ? styles.active : ''}`}
       onClick={handleBackgroundClick}
@@ -127,7 +128,8 @@ const Lightbox: React.FC<LightboxProps> = ({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

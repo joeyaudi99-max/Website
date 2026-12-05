@@ -12,45 +12,31 @@ const rootDir = path.join(__dirname, '..');
 const staticPages = [
   {
     path: '',
-    title: 'Joey Audi - Audiovisual Marketing Specialist',
-    description: 'Audiovisual marketing specialist based in Finland, creating content, planning newsletters, developing visual brands, and executing multi-platform campaigns.',
+    title: 'Joey Audi — Audiovisual marketing and events',
+    description: 'Audiovisual marketing and events. Based in Tampere. Fluent in English, Arabic, and French.',
     heading: 'Joey Audi',
     paragraphs: [
-      'Audiovisual marketing specialist with hands-on experience in content creation, newsletter planning, visual branding, and campaign execution.',
-      'Based in Finland, I bring a visual storyteller’s perspective to digital marketing and brand development. I have coordinated international events for up to 600 people and managed audiovisual content across five social media channels.'
+      'Audiovisual marketing and events: the video, the branding, and the nights themselves.',
+      'Recent work was with CLINT, Onepress TV, and Paidia at Nokia Arena.',
+      'Based in Tampere, Finland. Fluent in English, Arabic, and French. Email: contact@joeyaudi.com'
     ]
   },
   {
-    path: 'about',
-    title: 'About Me | Joey Audi',
-    description: 'Learn about Joey Audi’s experience in audiovisual marketing, event coordination, content creation, visual branding, and social media.',
-    heading: 'About Joey Audi',
+    path: 'work',
+    title: 'Work | Joey Audi',
+    description: 'Nokia Arena, CLINT events, a portrait session, the thesis, and coursework by Joey Audi.',
+    heading: 'Work',
     paragraphs: [
-      'A background in audiovisual arts, cinema, and interactive media shapes the way I approach digital marketing and visual brand development.',
-      'I have managed events and produced graphics and video content at Nokia Arena’s Paidia gaming space, coordinated international student events for up to 600 people, and planned marketing materials and sponsorship outreach for more than 30 annual events.',
-      'I have also managed audiovisual content workflows for more than five social media channels, producing over 60 videos per month.'
-    ]
-  },
-  {
-    path: 'portfolio',
-    title: 'Portfolio | Joey Audi',
-    description: 'Explore Joey Audi’s portfolio of audiovisual production, video, 3D animation, cinematography, event branding, and creative projects.',
-    heading: 'Portfolio',
-    paragraphs: [
-      'Selected professional and academic work across audiovisual production, event branding, video, photography, and 3D rendering.',
-      'The interactive portfolio includes project details, media galleries, case studies, and links to related work.'
-    ]
-  },
-  {
-    path: 'contact',
-    title: 'Contact | Joey Audi',
-    description: 'Contact Joey Audi in Tampere, Finland, about audiovisual production, event coordination, and video content opportunities.',
-    heading: 'Contact Joey Audi',
-    paragraphs: [
-      'Joey Audi is based in Tampere, Finland and is seeking opportunities in audiovisual production, event coordination, and video content creation.',
+      'Nokia Arena, the CLINT events, the portrait session, and the thesis. Coursework is after that.',
       'Email: contact@joeyaudi.com'
     ]
   }
+];
+
+const redirects = [
+  { path: 'about', to: '/#experience' },
+  { path: 'portfolio', to: '/work' },
+  { path: 'contact', to: '/#contact' }
 ];
 
 const itemsToCopy = [
@@ -151,6 +137,28 @@ async function writeStaticPages(template) {
   );
 }
 
+async function writeRedirects() {
+  for (const redirect of redirects) {
+    const pageDir = path.join(rootDir, redirect.path);
+    await fs.ensureDir(pageDir);
+    const html = '<!DOCTYPE html>\n' +
+      '<html lang="en">\n' +
+      '<head>\n' +
+      '  <meta charset="utf-8" />\n' +
+      '  <title>Redirecting | Joey Audi</title>\n' +
+      '  <link rel="canonical" href="https://joeyaudi.com' + redirect.to + '" />\n' +
+      '  <meta http-equiv="refresh" content="0; url=' + redirect.to + '" />\n' +
+      '  <script>location.replace(' + JSON.stringify(redirect.to) + ');</script>\n' +
+      '</head>\n' +
+      '<body>\n' +
+      '  <p><a href="' + redirect.to + '">Continue</a></p>\n' +
+      '</body>\n' +
+      '</html>\n';
+    await fs.writeFile(path.join(pageDir, 'index.html'), html, 'utf8');
+    console.log('✅ Redirect: /' + redirect.path + ' -> ' + redirect.to);
+  }
+}
+
 async function deploy() {
   try {
     if (!fs.existsSync(buildDir)) {
@@ -179,6 +187,7 @@ async function deploy() {
     const builtIndexPath = path.join(buildDir, 'index.html');
     const builtIndex = await fs.readFile(builtIndexPath, 'utf8');
     await writeStaticPages(builtIndex);
+    await writeRedirects();
 
     console.log('\n✨ Deployment files are ready.');
     console.log('\n📝 Next steps:');

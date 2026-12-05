@@ -1,16 +1,43 @@
-import React, { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import SEO from '../components/SEO';
 import TypewriterText from '../components/common/TypewriterText';
-import MagneticButton from '../components/common/MagneticButton';
 import GradientText from '../components/common/GradientText';
+import StatsCounter from '../components/about/StatsCounter';
+import ClientsGrid from '../components/about/ClientsGrid';
+import PortfolioBrowser from '../components/portfolio/PortfolioBrowser';
+import { highlightStats } from '../data/aboutData';
+import { featuredPortfolioIds, portfolioItems } from '../data/portfolioData';
 import { staggerContainer, staggerItem } from '../utils/animations';
 import styles from './Home.module.css';
 
-// Lazy load heavy ParticleBackground to reduce initial bundle size
 const ParticleBackground = lazy(() => import('../components/effects/ParticleBackground'));
+
+const experience = [
+  {
+    id: 'clint',
+    role: 'Vice-Chairman & Event Coordinator',
+    place: 'Club International Tampere (CLINT)',
+    period: '12/2023 – 12/2025',
+    detail: 'Led a volunteer team of 30, negotiated the venues, and ran the events from planning through the write-up.'
+  },
+  {
+    id: 'onepress',
+    role: 'Content Editor (Remote)',
+    place: 'Onepress TV',
+    period: '07/2024 – 12/2024',
+    detail: 'Daily deadlines, with the rest of the team in other time zones. The finished videos stay on Onepress TV\'s channels. I don\'t rehost them here.'
+  },
+  {
+    id: 'paidia',
+    role: 'Audiovisual Technician',
+    place: 'Paidia, Nokia Arena',
+    period: '12/2022 – 05/2023',
+    detail: 'Kept 40 gaming PCs, the consoles, and the VR kits running, and made the graphics and video for the floor.'
+  }
+];
 
 const Home: React.FC = () => {
   useScrollAnimation();
@@ -19,22 +46,28 @@ const Home: React.FC = () => {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 500], [0, 75]);
 
+  const featured = useMemo(
+    () => featuredPortfolioIds
+      .map(id => portfolioItems.find(item => item.id === id))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item)),
+    []
+  );
+
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current);
     }
-    
+
     const target = e.currentTarget;
     if (!target) return;
-    
+
     rafRef.current = requestAnimationFrame(() => {
       try {
         const rect = target.getBoundingClientRect();
         const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
-        const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
-        setTilt({ x: y * 8, y: -x * 8 });
+        const yPos = (e.clientY - rect.top - rect.height / 2) / rect.height;
+        setTilt({ x: yPos * 8, y: -x * 8 });
       } catch (error) {
-        // Element might be unmounted, safely ignore
         return;
       }
     });
@@ -46,26 +79,26 @@ const Home: React.FC = () => {
     }
     setTilt({ x: 0, y: 0 });
   }, []);
-  
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Joey Audi",
-    "jobTitle": "Audiovisual Marketing Specialist",
-    "description": "Audiovisual marketing specialist with hands-on experience in content creation, newsletter planning, visual branding, and campaign execution.",
+    "jobTitle": "Audiovisual marketing and events",
+    "description": "I do audiovisual marketing and events. Video, brand work, and the nights themselves. Based in Tampere.",
     "url": "https://joeyaudi.com",
     "image": "https://joeyaudi.com/Media/Profile.jpg",
     "sameAs": [
       "https://www.instagram.com/joeyaudi2/",
-      "https://www.linkedin.com/in/joey-audi"
+      "https://www.linkedin.com/in/joeyaudi"
     ]
   };
 
   return (
     <div className={styles.page}>
-      <SEO 
-        title="Joey Audi - Audiovisual Marketing Specialist"
-        description="Audiovisual marketing specialist with hands-on experience in content creation, newsletter planning, visual branding, and campaign execution. View my portfolio."
+      <SEO
+        title="Joey Audi — Audiovisual marketing and events"
+        description="Audiovisual marketing and events. Based in Tampere. Fluent in English, Arabic, and French."
         type="profile"
         structuredData={structuredData}
       />
@@ -73,13 +106,13 @@ const Home: React.FC = () => {
         <ParticleBackground density={60} color="#667eea" opacity={0.4} speed={0.5} links={true} />
       </Suspense>
       <div className="container">
-        <motion.div 
+        <motion.div
           className={styles.hero}
           variants={staggerContainer}
           initial="initial"
           animate="animate"
         >
-          <motion.div 
+          <motion.div
             className={styles.heroImage}
             style={{ y }}
             variants={staggerItem}
@@ -89,11 +122,10 @@ const Home: React.FC = () => {
             transition={{ duration: 0.3 }}
           >
             <div className={styles.imageGlow}></div>
-            <motion.img 
-              src="/Media/Profile.jpg" 
+            <motion.img
+              src="/Media/Profile.jpg"
               alt="Portrait of Joey Audi"
               className={styles.profileImage}
-              loading="lazy"
               width="300"
               height="300"
               style={{
@@ -108,39 +140,66 @@ const Home: React.FC = () => {
             </GradientText>
             <motion.div variants={staggerItem} className={styles.roleContainer}>
               <TypewriterText
-                sequence={[
-                  'Audiovisual Marketing Specialist',
-                  2500,
-                  'Event and Brand Specialist',
-                  2500,
-                ]}
+                sequence={['Audiovisual marketing and events']}
                 speed={50}
+                repeat={0}
                 wrapper="h2"
                 className={styles.role}
               />
             </motion.div>
             <motion.p variants={staggerItem} className={styles.description}>
-              I bring a visual storyteller's perspective to digital marketing and brand development. 
-              From planning newsletters and multi-platform campaigns to producing marketing materials 
-              and updating websites, I take a hands-on, results-driven approach to growing brand 
-              visibility. Having coordinated international events for up to 600 people and managed 
-              audiovisual content across five social media channels, I know how to build audience 
-              engagement at scale. Based in Finland, fluent in English, Arabic, and French.
+              Audiovisual marketing and events: the video, the branding, and the nights themselves.
+              Recent work was with CLINT, Onepress TV, and Paidia at Nokia Arena.
+              Based in Tampere, Finland. Fluent in English, Arabic, and French.
             </motion.p>
-            <motion.div className={styles.heroButtons} variants={staggerItem}>
-              <Link to="/portfolio" style={{ textDecoration: 'none' }}>
-                <MagneticButton variant="gradient" strength={0}>
-                  View Portfolio
-                </MagneticButton>
-              </Link>
-              <Link to="/contact" style={{ textDecoration: 'none' }}>
-                <MagneticButton variant="outline" strength={0}>
-                  Contact Me
-                </MagneticButton>
-              </Link>
-            </motion.div>
           </motion.div>
         </motion.div>
+
+        <StatsCounter items={highlightStats} />
+
+        <ClientsGrid title="Where I've worked" />
+
+        <section className={styles.section} aria-labelledby="selected-work-title">
+          <h2 id="selected-work-title" className="section-title">Selected work</h2>
+          <p className={styles.sectionLead}>
+            The event branding, the Nokia Arena floor, the thesis, and a portrait session.
+          </p>
+          <PortfolioBrowser items={featured} />
+          <p className={styles.moreLink}>
+            <Link to="/work">View the full portfolio</Link>
+          </p>
+        </section>
+
+        <section className={styles.section} id="experience" aria-labelledby="experience-title">
+          <h2 id="experience-title" className="section-title">Experience</h2>
+          <div className={styles.experienceList}>
+            {experience.map(job => (
+              <article key={job.id} className={styles.experienceItem}>
+                <div className={styles.experienceTop}>
+                  <h3>{job.role}</h3>
+                  <span>{job.period}</span>
+                </div>
+                <p className={styles.experiencePlace}>{job.place}</p>
+                <p>{job.detail}</p>
+              </article>
+            ))}
+          </div>
+          <p className={styles.moreLink}>
+            <Link to="/work#background">Experience and education</Link>
+          </p>
+        </section>
+
+        <section className={styles.section} id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title" className="section-title">Get in touch</h2>
+          <p className={styles.sectionLead}>
+            I'm looking for full-time work in audiovisual marketing and events. Based in Tampere, Finland (EET). Email is the most direct way to reach me.
+          </p>
+          <div className={styles.contactRow}>
+            <a href="mailto:contact@joeyaudi.com">contact@joeyaudi.com</a>
+            <a href="https://www.linkedin.com/in/joeyaudi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.instagram.com/joeyaudi2/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </section>
       </div>
     </div>
   );

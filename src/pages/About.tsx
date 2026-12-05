@@ -34,7 +34,7 @@ const About: React.FC = () => {
     ],
     "sameAs": [
       "https://www.instagram.com/joeyaudi2/",
-      "https://www.linkedin.com/in/joey-audi"
+      "https://www.linkedin.com/in/joeyaudi"
     ]
   };
 

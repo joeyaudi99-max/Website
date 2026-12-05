@@ -10,13 +10,13 @@ export interface TimelineItem {
 
 export const timelineItems: TimelineItem[] = [
   {
-    id: 'paidia',
-    title: 'Audiovisual Technician',
-    company: 'Paidia - Tampere University, Nokia Arena',
+    id: 'clint',
+    title: 'Vice-Chairman & Event Coordinator',
+    company: 'Club International Tampere (CLINT)',
     location: 'Tampere, Finland',
-    period: '12/2022 - 05/2023',
-    description: 'Operated audiovisual systems for Nokia Arena\'s gaming hub, managing 40 high-performance gaming PCs optimized through GGLeap, console stations, and VR equipment. Created visual content using Adobe Creative Suite and provided technical support to 100+ weekly visitors.',
-    skills: ['Audiovisual Systems', 'Adobe Photoshop', 'Adobe Premiere Pro', 'Technical Support', 'VR Equipment']
+    period: '12/2023 - 12/2025',
+    description: 'Secured €9,000 in annual sponsorships and coordinated 30+ events for up to 600 international students. Led a volunteer team of 30, negotiated venue contracts, and managed complete event lifecycle from initial planning through post-event evaluation.',
+    skills: ['Event Coordination', 'Team Leadership', 'Sponsorship Management', 'Venue Negotiation', 'Budget Management']
   },
   {
     id: 'onepress',
@@ -27,21 +27,13 @@ export const timelineItems: TimelineItem[] = [
     skills: ['Video Editing', 'Adobe Premiere Pro', 'Content Creation', 'Social Media', 'Remote Work']
   },
   {
-    id: 'clint',
-    title: 'Vice-Chairman & Event Coordinator',
-    company: 'Club International Tampere (CLINT)',
+    id: 'paidia',
+    title: 'Audiovisual Technician',
+    company: 'Paidia - Tampere University, Nokia Arena',
     location: 'Tampere, Finland',
-    period: '12/2023 - 12/2025',
-    description: 'Secured €9,000 in annual sponsorships and coordinated 30+ events for up to 600 international students. Led a volunteer team of 30, negotiated venue contracts, and managed complete event lifecycle from initial planning through post-event evaluation.',
-    skills: ['Event Coordination', 'Team Leadership', 'Sponsorship Management', 'Venue Negotiation', 'Budget Management']
-  },
-  {
-    id: 'graalonline',
-    title: 'Customer Support Agent (Remote)',
-    company: 'GraalOnline',
-    period: '01/2015 - 07/2018',
-    description: 'Provided community management and player support for online gaming platform with 3,000+ daily active users. Resolved technical and community issues, enforced platform guidelines, and communicated user feedback to development team.',
-    skills: ['Community Management', 'Customer Support', 'Technical Troubleshooting', 'Communication']
+    period: '12/2022 - 05/2023',
+    description: 'Operated audiovisual systems for Nokia Arena\'s gaming hub, managing 40 high-performance gaming PCs optimized through GGLeap, console stations, and VR equipment. Created visual content using Adobe Creative Suite and provided technical support to 100+ weekly visitors.',
+    skills: ['Audiovisual Systems', 'Adobe Photoshop', 'Adobe Premiere Pro', 'Technical Support', 'VR Equipment']
   },
   {
     id: 'bachelor',
@@ -60,11 +52,11 @@ export const timelineItems: TimelineItem[] = [
     skills: ['Cinematography', 'Film Production', 'Visual Storytelling', 'Adobe After Effects']
   },
   {
-    id: 'economic-sciences',
-    title: 'Degree in Economic Sciences',
-    company: 'Collège Des Soeurs Du Rosaire - Mountazah',
-    period: '01/2003 - 12/2017',
-    description: 'Learned analytical and organizational skills that support budgeting, planning, and sponsorship management for events.',
-    skills: ['Budget Management', 'Planning', 'Analytical Skills']
-  }
+    id: 'graalonline',
+    title: 'Customer Support Agent (Remote)',
+    company: 'GraalOnline',
+    period: '01/2015 - 07/2018',
+    description: 'Provided community management and player support for online gaming platform with 3,000+ daily active users. Resolved technical and community issues, enforced platform guidelines, and communicated user feedback to development team.',
+    skills: ['Community Management', 'Customer Support', 'Technical Troubleshooting', 'Communication']
+  },
 ];

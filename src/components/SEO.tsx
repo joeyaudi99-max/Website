@@ -20,9 +20,7 @@ const SEO: React.FC<SEOProps> = ({
   const location = useLocation();
   const siteUrl = 'https://joeyaudi.com';
   const canonicalUrl = `${siteUrl}${location.pathname}`;
-  const fullTitle = title === 'Joey Audi - Audiovisual Technician & Event Coordinator' 
-    ? title 
-    : `${title} | Joey Audi`;
+  const fullTitle = title.includes('Joey Audi') ? title : `${title} | Joey Audi`;
   const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
 
   return (

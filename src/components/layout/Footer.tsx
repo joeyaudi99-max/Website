@@ -22,7 +22,7 @@ const Footer: React.FC = () => {
               Joey Audi
             </GradientText>
             <p className={styles.tagline}>
-              Audiovisual Technician · Event Coordinator · Content Creator
+              Audiovisual marketing and events
             </p>
           </motion.div>
 
@@ -34,9 +34,8 @@ const Footer: React.FC = () => {
             transition={{ delay: 0.05, duration: 0.4 }}
           >
             <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-            <Link to="/portfolio">Portfolio</Link>
-            <Link to="/contact">Contact</Link>
+            <Link to="/work">Work</Link>
+            <Link to="/#contact">Contact</Link>
           </motion.div>
 
           <motion.div 

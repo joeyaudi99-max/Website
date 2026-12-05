@@ -35,6 +35,14 @@
   cursor: default;
 }
 
+.clientName {
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
 .clientCard:hover {
   border-color: var(--primary-color);
   box-shadow: 0 8px 24px rgba(32, 144, 237, 0.15);

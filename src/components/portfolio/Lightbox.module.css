@@ -1,9 +1,9 @@
 .lightboxModal {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   background: rgba(0, 0, 0, 0.95);
   z-index: 9999;
   display: flex;
@@ -42,8 +42,8 @@
 
 .lightboxClose {
   position: fixed;
-  top: 1.25rem;
-  right: 1.25rem;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
@@ -89,11 +89,11 @@
 }
 
 .lightboxNav.prev {
-  left: 1.25rem;
+  left: max(1rem, env(safe-area-inset-left));
 }
 
 .lightboxNav.next {
-  right: 1.25rem;
+  right: max(1rem, env(safe-area-inset-right));
 }
 
 .lightboxCounter {
@@ -140,8 +140,8 @@
   }
 
   .lightboxClose {
-    top: 0.75rem;
-    right: 0.75rem;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: max(0.75rem, env(safe-area-inset-right));
     width: 40px;
     height: 40px;
   }
