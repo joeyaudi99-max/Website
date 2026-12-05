@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useTransform, animate } from 'framer-motion';
 import styles from './CaseStudyModal.module.css';
+
+const DISMISS_THRESHOLD = 190;
 
 export interface CaseStudyData {
   id: string;
@@ -25,6 +27,23 @@ interface CaseStudyModalProps {
 const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseStudy }) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const enter = useMotionValue(0);
+  const pull = useMotionValue(0);
+  const cardY = useTransform([enter, pull], ([entered, pulled]) => {
+    const open = Number(entered);
+    const dragged = Number(pulled);
+    return (1 - open) * 28 + dragged * 0.34;
+  });
+  const cardOpacity = useTransform([enter, pull], ([entered, pulled]) => {
+    const open = Number(entered);
+    const fade = 1 - Math.min(Math.abs(Number(pulled)) / DISMISS_THRESHOLD, 1) * 0.82;
+    return open * fade;
+  });
+  const shadeOpacity = useTransform([enter, pull], ([entered, pulled]) => {
+    const open = Number(entered);
+    const fade = 1 - Math.min(Math.abs(Number(pulled)) / DISMISS_THRESHOLD, 1) * 0.55;
+    return open * fade;
+  });
 
   const images = caseStudy?.images ?? [];
 
@@ -48,62 +67,160 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
     if (!isOpen) setLightboxIndex(null);
   }, [isOpen]);
 
-  // Keep the card on the viewport. Scrolling the page, or past the card, closes it.
+  useEffect(() => {
+    if (!isOpen) {
+      enter.set(0);
+      pull.set(0);
+      return;
+    }
+    const controls = animate(enter, 1, { duration: 0.34, ease: [0.22, 1, 0.36, 1] });
+    return () => controls.stop();
+  }, [isOpen, enter, pull, caseStudy?.id]);
+
+  // A short scroll tugs the card. It eases back if you stop, and fades out only after some travel.
   useEffect(() => {
     if (!isOpen) return;
 
     const content = contentRef.current;
-    const startY = window.scrollY;
     let armed = false;
+    let closing = false;
+    let pullAmount = 0;
+    let releaseTimer = 0;
+    let releaseAnim: { stop: () => void } | null = null;
+    let lastTouchY = 0;
+    let lastScrollY = window.scrollY;
     const armTimer = window.setTimeout(() => {
       armed = true;
-    }, 400);
+    }, 350);
+
     const insideCard = (target: EventTarget | null) =>
       !!content && target instanceof Node && content.contains(target);
 
+    const wheelPixels = (event: WheelEvent) => {
+      if (event.deltaMode === 1) return event.deltaY * 16;
+      if (event.deltaMode === 2) return event.deltaY * window.innerHeight;
+      return event.deltaY;
+    };
+
+    const stopRelease = () => {
+      releaseAnim?.stop();
+      releaseAnim = null;
+      window.clearTimeout(releaseTimer);
+    };
+
+    const syncPull = (next: number) => {
+      pullAmount = next;
+      pull.set(next);
+    };
+
+    const finishClose = () => {
+      if (closing) return;
+      closing = true;
+      stopRelease();
+      const direction = pullAmount >= 0 ? 1 : -1;
+      releaseAnim = animate(pull, direction * (DISMISS_THRESHOLD + 90), {
+        duration: 0.34,
+        ease: [0.22, 1, 0.36, 1],
+        onUpdate: (value) => {
+          pullAmount = value;
+        },
+        onComplete: () => onClose()
+      });
+    };
+
+    const scheduleRelease = () => {
+      window.clearTimeout(releaseTimer);
+      releaseTimer = window.setTimeout(() => {
+        if (closing) return;
+        releaseAnim = animate(pull, 0, {
+          type: 'spring',
+          stiffness: 260,
+          damping: 28,
+          onUpdate: (value) => {
+            pullAmount = value;
+          }
+        });
+      }, 160);
+    };
+
+    const addPull = (delta: number) => {
+      if (!armed || closing || lightboxIndex !== null || delta === 0) return;
+      stopRelease();
+      const next = Math.max(-DISMISS_THRESHOLD * 1.2, Math.min(DISMISS_THRESHOLD * 1.2, pullAmount + delta));
+      syncPull(next);
+      if (Math.abs(next) >= DISMISS_THRESHOLD) {
+        finishClose();
+        return;
+      }
+      scheduleRelease();
+    };
+
     const onWheel = (event: WheelEvent) => {
-      if (!armed || lightboxIndex !== null) return;
+      if (!armed || closing || lightboxIndex !== null) return;
       const card = contentRef.current;
+      const pixels = wheelPixels(event);
       if (!card || !insideCard(event.target)) {
         event.preventDefault();
-        onClose();
+        addPull(pixels);
         return;
       }
       const atTop = card.scrollTop <= 0;
       const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 1;
-      const scrollingPastCard = (event.deltaY < 0 && atTop) || (event.deltaY > 0 && atBottom);
-      if (scrollingPastCard) {
+      const pastEdge = (pixels < 0 && atTop) || (pixels > 0 && atBottom);
+      if (pastEdge) {
         event.preventDefault();
-        onClose();
+        addPull(pixels);
+      } else if (pullAmount !== 0) {
+        syncPull(0);
       }
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      lastTouchY = event.touches[0]?.clientY ?? lastTouchY;
     };
 
     const onTouchMove = (event: TouchEvent) => {
-      if (!armed || lightboxIndex !== null) return;
-      if (!insideCard(event.target)) {
-        event.preventDefault();
-        onClose();
+      if (!armed || closing || lightboxIndex !== null) return;
+      const y = event.touches[0]?.clientY;
+      if (y == null) return;
+      const delta = lastTouchY - y;
+      lastTouchY = y;
+      const card = contentRef.current;
+      if (card && insideCard(event.target)) {
+        const atTop = card.scrollTop <= 0;
+        const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 1;
+        const pastEdge = (delta < 0 && atTop) || (delta > 0 && atBottom);
+        if (!pastEdge) return;
       }
+      event.preventDefault();
+      addPull(delta);
     };
 
     const onScroll = (event: Event) => {
-      if (!armed || lightboxIndex !== null) return;
+      if (!armed || closing || lightboxIndex !== null) return;
       if (insideCard(event.target)) return;
-      if (Math.abs(window.scrollY - startY) < 4) return;
-      onClose();
+      const nextY = window.scrollY;
+      const delta = nextY - lastScrollY;
+      lastScrollY = nextY;
+      if (Math.abs(delta) < 1) return;
+      addPull(delta);
     };
 
     window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
     window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
     window.addEventListener('scroll', onScroll, true);
 
     return () => {
+      closing = true;
       window.clearTimeout(armTimer);
+      stopRelease();
       window.removeEventListener('wheel', onWheel, { capture: true } as EventListenerOptions);
+      window.removeEventListener('touchstart', onTouchStart, { capture: true } as EventListenerOptions);
       window.removeEventListener('touchmove', onTouchMove, { capture: true } as EventListenerOptions);
       window.removeEventListener('scroll', onScroll, true);
     };
-  }, [isOpen, onClose, lightboxIndex]);
+  }, [isOpen, onClose, lightboxIndex, pull]);
 
   if (!caseStudy) return null;
 
@@ -113,9 +230,8 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
         {isOpen && (
           <motion.div
             className={styles.modalOverlay}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            style={{ opacity: shadeOpacity }}
+            exit={{ opacity: 0, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
             onClick={onClose}
           >
             <motion.div
@@ -123,10 +239,11 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
               role="dialog"
               aria-modal="true"
               className={styles.modalContent}
-              initial={{ opacity: 0, scale: 0.9, y: 50 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 50 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              style={{ y: cardY, opacity: cardOpacity }}
+              initial={{ scale: 0.97 }}
+              animate={{ scale: 1 }}
+              exit={{ opacity: 0, y: 24, scale: 0.98, transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] } }}
+              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
               <button className={styles.closeButton} onClick={onClose} aria-label="Close modal">
