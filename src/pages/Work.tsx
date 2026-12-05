@@ -16,12 +16,9 @@ const Work: React.FC = () => {
       .map(id => portfolioItems.find(item => item.id === id))
       .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-    const clientIds = [
-      'minecraft-sitsit',
-      'clint-cruise',
-      'nokia-arena-operations',
-      'ioana-model-photoshoot'
-    ];
+    const workplaceIds = ['nokia-arena-operations'];
+    const studentEventIds = ['minecraft-sitsit', 'clint-cruise'];
+    const photoIds = ['ioana-model-photoshoot'];
     const researchIds = ['virtual-production-research'];
     const courseworkIds = [
       'animation-showreel',
@@ -36,14 +33,24 @@ const Work: React.FC = () => {
       'photo-manipulation',
       'mountain-environment'
     ];
-    const used = new Set([...clientIds, ...researchIds, ...courseworkIds]);
+    const used = new Set([...workplaceIds, ...studentEventIds, ...photoIds, ...researchIds, ...courseworkIds]);
     const leftovers = portfolioItems.filter(item => !used.has(item.id));
 
     return [
       {
-        id: 'client-work',
-        title: 'Client and event work',
-        items: byId(clientIds)
+        id: 'workplace',
+        title: 'Nokia Arena',
+        items: byId(workplaceIds)
+      },
+      {
+        id: 'student-events',
+        title: 'Student events',
+        items: byId(studentEventIds)
+      },
+      {
+        id: 'photography',
+        title: 'Photography',
+        items: byId(photoIds)
       },
       {
         id: 'research',
@@ -62,13 +69,13 @@ const Work: React.FC = () => {
     <div className={styles.page}>
       <SEO
         title="Work"
-        description="Client and event work, the virtual production thesis, and coursework by Joey Audi."
+        description="Nokia Arena, student events at CLINT, a portrait session, the thesis, and coursework by Joey Audi."
       />
       <div className="container">
         <h1 className="section-title">Work</h1>
         <div className={styles.portfolioIntro}>
           <p>
-            Client and event work first, then the thesis, then coursework and tests.
+            Nokia Arena first, then the student events, the portrait session, the thesis, and coursework.
           </p>
         </div>
 

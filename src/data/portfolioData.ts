@@ -57,20 +57,18 @@ export const portfolioItems: PortfolioItem[] = [
       { src: '/Media/Nokia_Arena_Operations/Robot.jpg', alt: 'Nokia Arena Operations - Robot/VR station' }
     ],
     title: 'Nokia Arena Operations',
-    categoryLabel: 'AV Systems · Customer Experience',
-    description: 'Role: Audiovisual Technician at Nokia Arena\'s Paidia Gaming Space. Challenge: Maintain operational excellence for 40 high-performance gaming PCs, VR equipment, and console stations while providing exceptional customer service to 100+ weekly visitors. Solution: Implemented systematic technical maintenance using GGLeap optimization software, developed troubleshooting protocols for VR equipment, created promotional graphics using Adobe Creative Suite, and provided hands-on technical support. Impact: Managed 40 gaming PCs with 99%+ uptime, served 100+ visitors weekly, created promotional content for social media, maintained professional customer service standards with zero major technical failures during tenure.',
+    categoryLabel: 'AV · Nokia Arena',
+    description: 'AV for Paidia, the gaming floor in Nokia Arena. I kept the PCs, consoles, and VR running, and made the graphics and video we posted.',
     tags: ['GGLeap', 'Adobe Photoshop', 'Adobe Premiere Pro', 'VR Equipment', 'Technical Support', 'AV Systems'],
     caseStudy: {
-      subtitle: 'Large-Scale AV & Customer Experience Management',
-      role: 'Audiovisual Technician',
-      challenge: 'Maintain operational excellence for 40 high-performance gaming PCs, VR equipment, and console stations while providing exceptional customer service to 100+ weekly visitors at Nokia Arena\'s flagship gaming space.',
-      solution: 'Implemented systematic technical maintenance using GGLeap optimization software, developed troubleshooting protocols for VR equipment, created promotional graphics using Adobe Creative Suite, and provided hands-on technical support. Ensured smooth operations during high-traffic periods.',
+      subtitle: 'Paidia, inside Nokia Arena',
+      role: 'Audiovisual technician',
+      challenge: 'Forty gaming PCs, plus VR and consoles, with people in the room all week. The floor had to stay open, and we still needed photos and clips.',
+      solution: 'I maintained the machines with GGLeap, kept notes on the VR kits, and cut the graphics and video in Photoshop and Premiere between shifts.',
       impact: [
-        'Managed 40 gaming PCs with 99%+ uptime',
-        'Served 100+ visitors weekly',
-        'Created promotional content for social media',
-        'Zero major technical failures during tenure',
-        'Maintained professional customer service standards'
+        '40 gaming PCs, consoles, and VR',
+        'About 100 visitors in a normal week',
+        'Promo graphics and video for the space'
       ],
       tools: ['GGLeap', 'Adobe Photoshop', 'Adobe Premiere Pro', 'VR Equipment', 'Technical Support', 'AV Systems'],
       images: [
@@ -99,20 +97,16 @@ export const portfolioItems: PortfolioItem[] = [
     ],
     title: 'Virtual Production Research',
     categoryLabel: 'Research · Virtual Production',
-    description: 'Role: Researcher & Technical Author for Bachelor\'s Thesis at Tampere University of Applied Sciences. Challenge: Document and validate modern virtual production workflows for academic and industry application. Solution: Conducted comprehensive research on virtual production techniques including green screen compositing, advanced matte extraction, magic mask technology, and virtual set integration. Methodology: Practical testing of VP workflows, technical documentation, and analysis of production environment implementations. Impact: Produced academically rigorous thesis contributing to VP knowledge base, demonstrated technical understanding of cutting-edge production methodologies.',
+    description: 'My bachelor\'s thesis at TAMK. I tested whether a small crew can shoot virtual production with a green screen, an iPhone, Unreal, and DaVinci. It\'s 69 pages, and it\'s in the Finnish university repository.',
     tags: ['Virtual Production', 'Green Screen', 'Compositing', 'Research', 'Thesis Work'],
     caseStudy: {
-      subtitle: 'Practice-Based Exploration of Green Screen Virtual Production',
-      role: 'Bachelor\'s Thesis Researcher at Tampere University of Applied Sciences',
-      challenge: 'Systematically explore the application of virtual production workflows to indie short film creation with limited consumer-grade equipment, testing if accessible tools like Unreal Engine and DaVinci Resolve can achieve professional results while documenting technical requirements and creative possibilities.',
-      solution: 'Conducted comprehensive research on VP evolution and techniques (Previs, Techvis, Simulcam, ICVFX, VR Location Scouting). Built experimental scene using green screen, iPhone motion tracking via LiveLink, and Blackmagic Cinema Camera 4K. Implemented complete workflow: VR virtual scouting → Techvis → Production with real-time compositing → Post-production in DaVinci Resolve. Utilized Unreal Engine 5.5 with Nanite/Lumen, Take Recorder, and Movie Render Queue. Applied advanced keying (3D Keyer), Magic Mask tracking, and node-based color grading to integrate live-action and virtual elements.',
+      subtitle: 'Green screen, on gear a small crew can own',
+      role: 'Bachelor\'s thesis, Tampere University of Applied Sciences',
+      challenge: 'Find out if you can scout, shoot, and comp a virtual production scene without a stage budget.',
+      solution: 'I built a test with a green screen, an iPhone tracking through Live Link, and a Blackmagic Pocket Cinema Camera 4K. Unreal 5.5 was the virtual set. DaVinci Resolve did the key, the Magic Mask, and the grade.',
       impact: [
-        'Produced academically rigorous 69-page thesis accepted by Tampere UAS',
-        'Published to Finnish academic repository (URN:NBN:fi:amk-2025060520810)',
-        'Demonstrated that consumer equipment can achieve convincing VP results with proper workflow',
-        'Identified key limitations: wireless latency, lighting challenges, render times (24hrs per 800 frames)',
-        'Provided practical guidance for indie filmmakers implementing VP techniques',
-        'Contributed to VP knowledge base for independent film contexts'
+        '69-page thesis, accepted and published (URN:NBN:fi:amk-2025060520810)',
+        'The limits were real: wireless lag, lighting, and about 24 hours to render 800 frames'
       ],
       tools: ['Unreal Engine 5.5', 'DaVinci Resolve 20', 'Blackmagic Pocket Cinema Camera 4K', 'iPhone 12 Pro Max', 'LiveLink', 'Meta Quest 2', 'RTX 5080 GPU', 'Green Screen Compositing'],
       images: [
@@ -143,7 +137,7 @@ export const portfolioItems: PortfolioItem[] = [
     ],
     title: 'Ioana Model Photoshoot',
     categoryLabel: 'Photography · Portrait',
-    description: 'Role: Photographer & Creative Director. Challenge: Capture authentic, natural expressions while maintaining visual consistency across multiple setups and lighting scenarios. Solution: Directed portrait session using professional studio lighting techniques, managed pose direction, and maintained consistent aesthetic throughout the shoot across 5+ different setups. Impact: Produced cohesive portfolio-quality portrait series demonstrating technical photography skills and ability to direct subjects for natural, compelling imagery.',
+    description: 'A portrait session with Ioana, five setups. I directed the poses and kept the light in the same family so the photos read as one shoot.',
     tags: ['Photography', 'Portrait', 'Studio', 'Model Photography', 'Lighting']
   },
   {
@@ -164,19 +158,18 @@ export const portfolioItems: PortfolioItem[] = [
       { src: '/Media/Minecraft_Sitsit/MCsitsit_Teaser.jpg', alt: 'Minecraft Sitsit Teaser' }
     ],
     title: 'Minecraft Sitsit Event Branding',
-    categoryLabel: 'Graphic Design · 3D Renders',
-    description: 'Role: Lead Designer & Event Coordinator. Challenge: Create cohesive visual identity for 200-person student event with limited budget and tight 6-week timeline. Solution: Designed complete branding package using Adobe Photoshop, Illustrator, and Blender—including Instagram graphics, physical merchandise, songbook, and promotional materials. Coordinated venue logistics and led volunteer team. Impact: Event sold out within 48 hours, secured event sponsorships, and maintained brand consistency across 7+ deliverables.',
+    categoryLabel: 'Student event · CLINT',
+    description: 'A 200-person student sitsit I organized for CLINT. I also designed the posts, the songbook, and the patch. Tickets were gone in 48 hours.',
     tags: ['Adobe Photoshop', 'Adobe Illustrator', 'Blender', 'Event Branding', 'Social Media Design', '3D Renders'],
     caseStudy: {
-      subtitle: 'Full-Scale Event Branding & Coordination',
-      role: 'Main Organizer & Lead Designer',
-      challenge: 'Create cohesive visual identity for 200-person student event with limited budget and tight 6-week timeline while coordinating all event operations.',
-      solution: 'As main organizer, managed complete event lifecycle from concept to execution. Designed complete branding package using Adobe Photoshop, Illustrator, and Blender—including Instagram graphics, physical merchandise patches, custom songbook design, and promotional materials. Simultaneously coordinated venue logistics, managed volunteer team, and secured event sponsorships.',
+      subtitle: 'A student event, and the look around it',
+      role: 'Organizer and designer, CLINT',
+      challenge: '200 people, a small budget, about six weeks, and the Instagram post, the songbook, and the patch had to look like the same night.',
+      solution: 'I ran the event and designed the set in Photoshop, Illustrator, and Blender.',
       impact: [
-        'Event sold out within 48 hours',
-        'Secured event sponsorships',
-        'Maintained brand consistency across 7+ deliverables',
-        '200 attendees, zero operational issues'
+        'Sold out in 48 hours',
+        '200 people there',
+        'Same look on the posts, the book, and the patch'
       ],
       tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Blender', 'Event Management', 'Team Leadership'],
       images: [
@@ -202,20 +195,17 @@ export const portfolioItems: PortfolioItem[] = [
       { src: '/Media/CLINT_CRUISE/CLINT_CRUISE_patchv2.jpg', alt: 'CLINT CRUISE Patch Design' }
     ],
     title: 'CLINT CRUISE Event Branding',
-    categoryLabel: 'Graphic Design · 3D Renders',
-    description: 'Role: Vice-Chairman & Lead Designer at Club International Tampere. Challenge: Create compelling brand identity for flagship annual cruise event to attract 150+ international students and secure sponsorships. Solution: Designed comprehensive branding package including Instagram graphics, physical merchandise patches, and promotional materials using Adobe Creative Suite and Blender for 3D renders. Impact: Contributed to successful ticket sales, secured €2,000 in event-specific sponsorships, and established recognizable visual identity for annual event series.',
+    categoryLabel: 'Student event · CLINT',
+    description: 'Branding for CLINT\'s cruise: the Instagram posts and the patch. That event brought in €2,000 of the sponsorship money.',
     tags: ['Adobe Photoshop', 'Adobe Illustrator', 'Blender', 'Event Branding', '3D Renders'],
     caseStudy: {
-      subtitle: 'Event Leadership & Sponsorship Management',
-      role: 'Vice-Chairman & Lead Event Coordinator at CLINT',
-      challenge: 'Secure substantial sponsorships and coordinate 30+ annual events for international student community of 600+ members while maintaining quality and engagement. Create compelling brand identity for flagship CLINT CRUISE event.',
-      solution: 'Developed comprehensive sponsorship pitch decks, negotiated contracts with local businesses, led volunteer team of 30 members, and implemented systematic event planning processes. Created complete event branding for CLINT CRUISE including Instagram graphics, physical merchandise, and promotional materials using Adobe Creative Suite and Blender.',
+      subtitle: 'CLINT\'s cruise',
+      role: 'Vice-chairman, Club International Tampere',
+      challenge: 'The cruise needed its own look, separate from the rest of the club\'s year.',
+      solution: 'I designed the posts and the patch in Photoshop, Illustrator, and Blender.',
       impact: [
-        'Secured €9,000 in annual sponsorships (€2,000 for CLINT CRUISE specifically)',
-        'Successfully coordinated 30+ events',
-        'Managed events for up to 600 attendees',
-        'Led team of 30 volunteers',
-        'Established sustainable event processes and recognizable brand identity'
+        '€2,000 in sponsorships for the cruise',
+        'Posts and a physical patch in the same style'
       ],
       tools: ['Event Coordination', 'Sponsorship Negotiation', 'Team Leadership', 'Budget Management', 'Adobe Photoshop', 'Adobe Illustrator', 'Blender'],
       images: [
@@ -257,7 +247,7 @@ export const portfolioItems: PortfolioItem[] = [
     ],
     title: 'VFX Drone Composite',
     categoryLabel: 'VFX · 3D Integration',
-    description: 'Role: VFX Artist & Technical Pipeline Developer. Challenge: Integrate computer-generated 3D elements seamlessly into live aerial drone footage using modern VFX workflows. Solution: Developed 3D scanning pipeline by processing photogrammetry point cloud data from drone footage, integrated CG assets in post-production, and performed precise lighting/color matching to achieve photorealistic blend between synthetic and practical elements. Tools: Industry-standard compositing software, 3D scanning tools, and color grading systems. Impact: Demonstrated technical proficiency in modern VFX pipelines and photorealistic integration techniques.',
+    description: 'A test. I took a drone shot, built a point cloud from it, and put 3D back into the frame so it would sit in the same light.',
     tags: ['VFX', '3D Scanning', 'Compositing', 'Color Grading', 'Drone Footage']
   },
   {
@@ -268,7 +258,7 @@ export const portfolioItems: PortfolioItem[] = [
     youtubeId: 'Kumu1b_2Rrk',
     title: 'Chocolate Fondant Tutorial',
     categoryLabel: '3D Animation · Video Editing',
-    description: 'Role: 3D Animator & Video Editor. Challenge: Make technical recipe content more accessible and visually engaging for social media audience. Solution: Combined 3D animation in Blender with professional video editing in Adobe Premiere Pro to create stylized, easy-to-follow recipe tutorial. Applied motion graphics principles to enhance viewer comprehension. Impact: Transformed traditional cooking content into modern, visual storytelling format that increases viewer engagement and retention.',
+    description: 'A recipe video. I animated the fondant in Blender and cut the edit in Premiere so it would read on a phone.',
     tags: ['3D Animation', 'Adobe Premiere Pro', 'Food Styling']
   },
   {
@@ -304,7 +294,7 @@ export const portfolioItems: PortfolioItem[] = [
     lightboxGroup: 'post-apocalyptic',
     title: 'Post Apocalyptic Environment',
     categoryLabel: '3D Environment · Arnold Renderer',
-    description: 'Role: 3D Environment Artist. Challenge: Create cinematic post-apocalyptic scene demonstrating cross-platform 3D workflow proficiency. Solution: Built complete 3D environment in Autodesk Maya using VR-sculpted tree assets and environmental elements. Applied advanced composition principles and rendered using Arnold for photorealistic lighting. Demonstrated technical pipeline integration between VR sculpting tools, Maya, and production-grade Arnold renderer. Impact: Showcased ability to work across multiple 3D platforms and achieve cinematic-quality results with professional rendering systems.',
+    description: 'An environment in Maya. The trees were sculpted in VR, and I rendered it in Arnold. School work.',
     tags: ['AutoDesk Maya', 'VR', 'Arnold Renderer', 'Composition']
   },
   {
@@ -364,7 +354,7 @@ export const portfolioItems: PortfolioItem[] = [
     posterImage: '/Media/Animation_Showreel_poster.jpg',
     title: 'Animation Showreel 2023',
     categoryLabel: 'Showreel · 3D & Motion Graphics',
-    description: 'Role: Student Animator & VFX Artist at Tampere University of Applied Sciences. Challenge: Compile diverse academic work into cohesive demonstration reel showcasing technical range. Solution: Curated and edited compilation of best animation work including 3D character animation, motion graphics, VFX compositing, and rendering projects completed during university studies. Demonstrated proficiency across multiple software packages (Blender, After Effects, Maya) and technical disciplines. Impact: Created professional showreel demonstrating versatility and technical competency across full animation pipeline.',
+    description: 'My 2023 showreel from TAMK. Character animation, motion graphics, and a few VFX shots, cut together.',
     tags: ['Showreel', '3D Animation', 'Motion Graphics', 'VFX', 'Academic Work']
   }
 ];

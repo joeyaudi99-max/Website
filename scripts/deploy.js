@@ -13,22 +13,21 @@ const staticPages = [
   {
     path: '',
     title: 'Joey Audi — Audiovisual marketing and events',
-    description: 'Audiovisual marketing, brand development, and live events. Based in Tampere. Fluent in English, Arabic, and French.',
+    description: 'Audiovisual marketing and events. Based in Tampere. Fluent in English, Arabic, and French.',
     heading: 'Joey Audi',
     paragraphs: [
-      'I bring a visual storyteller\'s perspective to digital marketing, brand development, and live events.',
-      'I have coordinated international events for up to 600 people, secured €9,000 in sponsorships, and produced 60+ videos a month across five social channels.',
+      'Audiovisual marketing and events: the video, the branding, and the nights themselves.',
+      'Recent work was with CLINT, Onepress TV, and Paidia at Nokia Arena.',
       'Based in Tampere, Finland. Fluent in English, Arabic, and French. Email: contact@joeyaudi.com'
     ]
   },
   {
     path: 'work',
     title: 'Work | Joey Audi',
-    description: 'Professional and academic work in audiovisual production, event branding, video, and 3D rendering.',
+    description: 'Nokia Arena, student events at CLINT, a portrait session, the thesis, and coursework by Joey Audi.',
     heading: 'Work',
     paragraphs: [
-      'Work from professional projects and academic assignments in audiovisual production, event branding, video, and 3D rendering.',
-      'The first four pieces are also on the front page. Experience and education follow the projects.',
+      'Nokia Arena first, then the student events, the portrait session, the thesis, and coursework.',
       'Email: contact@joeyaudi.com'
     ]
   }

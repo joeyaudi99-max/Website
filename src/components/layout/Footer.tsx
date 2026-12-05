@@ -67,14 +67,6 @@ const Footer: React.FC = () => {
             >
               <i className="fas fa-envelope"></i>
             </a>
-            <a
-              href="https://discord.com/users/joeyaudi"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Discord"
-            >
-              <i className="fab fa-discord"></i>
-            </a>
           </motion.div>
         </div>
 

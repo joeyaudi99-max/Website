@@ -132,27 +132,6 @@ const Contact: React.FC = () => {
                 <span className={styles.cardAction}>View profile →</span>
               </GlassmorphicCard>
             </a>
-
-            <a href="https://discord.com/users/joeyaudi" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-              <GlassmorphicCard
-                className={styles.contactCard}
-                gradient="accent"
-                hover={false}
-                whileHover={{ scale: 1.05, y: -8 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{
-                  y: { type: 'tween', duration: 0.08, ease: 'easeOut' },
-                  scale: { type: 'tween', duration: 0.08, ease: 'easeOut' },
-                }}
-              >
-                <div className={styles.cardIcon}>
-                  <i className="fab fa-discord"></i>
-                </div>
-                <h3>Discord</h3>
-                <p>joeyaudi</p>
-                <span className={styles.cardAction}>Add me →</span>
-              </GlassmorphicCard>
-            </a>
           </motion.div>
         </motion.div>
       </div>

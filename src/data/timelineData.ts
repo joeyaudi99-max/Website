@@ -59,12 +59,4 @@ export const timelineItems: TimelineItem[] = [
     description: 'Provided community management and player support for online gaming platform with 3,000+ daily active users. Resolved technical and community issues, enforced platform guidelines, and communicated user feedback to development team.',
     skills: ['Community Management', 'Customer Support', 'Technical Troubleshooting', 'Communication']
   },
-  {
-    id: 'economic-sciences',
-    title: 'Degree in Economic Sciences',
-    company: 'Collège Des Soeurs Du Rosaire - Mountazah',
-    period: '01/2003 - 12/2017',
-    description: 'Learned analytical and organizational skills that support budgeting, planning, and sponsorship management for events.',
-    skills: ['Budget Management', 'Planning', 'Analytical Skills']
-  }
 ];

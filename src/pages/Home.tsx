@@ -21,21 +21,21 @@ const experience = [
     role: 'Vice-Chairman & Event Coordinator',
     place: 'Club International Tampere (CLINT)',
     period: '12/2023 – 12/2025',
-    detail: 'Secured €9,000 in annual sponsorships and coordinated 30+ events for up to 600 international students. Led a volunteer team of 30 and managed the full event lifecycle.'
+    detail: 'Led a volunteer team of 30, negotiated the venues, and ran the events from planning through the write-up.'
   },
   {
     id: 'onepress',
     role: 'Content Editor (Remote)',
     place: 'Onepress TV',
     period: '07/2024 – 12/2024',
-    detail: 'Managed a remote editing pipeline for YouTube, Instagram, TikTok, Facebook, and LinkedIn, delivering 60+ finished videos a month.'
+    detail: 'Daily deadlines, with the rest of the team in other time zones. The finished videos stay on Onepress TV\'s channels. I don\'t rehost them here.'
   },
   {
     id: 'paidia',
     role: 'Audiovisual Technician',
     place: 'Paidia, Nokia Arena',
     period: '12/2022 – 05/2023',
-    detail: 'Operated audiovisual systems for Nokia Arena\'s gaming hub: 40 high-performance PCs, console stations, and VR equipment, with technical support for 100+ weekly visitors.'
+    detail: 'Kept 40 gaming PCs, the consoles, and the VR kits running, and made the graphics and video for the floor.'
   }
 ];
 
@@ -98,7 +98,7 @@ const Home: React.FC = () => {
     <div className={styles.page}>
       <SEO
         title="Joey Audi — Audiovisual marketing and events"
-        description="Audiovisual marketing, brand development, and live events. Based in Tampere. Fluent in English, Arabic, and French."
+        description="Audiovisual marketing and events. Based in Tampere. Fluent in English, Arabic, and French."
         type="profile"
         structuredData={structuredData}
       />
@@ -148,26 +148,21 @@ const Home: React.FC = () => {
               />
             </motion.div>
             <motion.p variants={staggerItem} className={styles.description}>
-              I bring a visual storyteller's perspective to digital marketing, brand development, and live events.
-              From campaign materials and multi-platform video to the nights themselves, I work hands-on.
-              I have coordinated international events for up to 600 people, secured €9,000 in sponsorships,
-              and produced 60+ videos a month across five social channels. Based in Tampere, Finland.
-              Fluent in English, Arabic, and French.
-            </motion.p>
-            <motion.p variants={staggerItem} className={styles.tools}>
-              Premiere Pro, After Effects, Photoshop, Illustrator, Blender, DaVinci Resolve, Unreal Engine
+              Audiovisual marketing and events: the video, the branding, and the nights themselves.
+              Recent work was with CLINT, Onepress TV, and Paidia at Nokia Arena.
+              Based in Tampere, Finland. Fluent in English, Arabic, and French.
             </motion.p>
           </motion.div>
         </motion.div>
 
         <StatsCounter items={highlightStats} />
 
-        <ClientsGrid title="Clients & Collaborations" />
+        <ClientsGrid title="Where I've worked" />
 
         <section className={styles.section} aria-labelledby="selected-work-title">
           <h2 id="selected-work-title" className="section-title">Selected work</h2>
           <p className={styles.sectionLead}>
-            Professional and academic work across audiovisual production, event branding, and video. These four are the place to start.
+            The event branding, the Nokia Arena floor, the thesis, and a portrait session.
           </p>
           <PortfolioBrowser items={featured} />
           <p className={styles.moreLink}>
@@ -197,7 +192,7 @@ const Home: React.FC = () => {
         <section className={styles.section} id="contact" aria-labelledby="contact-title">
           <h2 id="contact-title" className="section-title">Get in touch</h2>
           <p className={styles.sectionLead}>
-            I'm currently seeking full-time opportunities in audiovisual marketing, event coordination, and video content. Based in Tampere, Finland (EET). Email is the most direct way to reach me.
+            I'm looking for full-time work in audiovisual marketing and events. Based in Tampere, Finland (EET). Email is the most direct way to reach me.
           </p>
           <div className={styles.contactRow}>
             <a href="mailto:contact@joeyaudi.com">contact@joeyaudi.com</a>
