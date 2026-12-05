@@ -24,18 +24,18 @@ const experience = [
     detail: 'Secured €9,000 in annual sponsorships and coordinated 30+ events for up to 600 international students. Led a volunteer team of 30 and managed the full event lifecycle.'
   },
   {
-    id: 'paidia',
-    role: 'Audiovisual Technician',
-    place: 'Paidia, Nokia Arena',
-    period: '12/2022 – 05/2023',
-    detail: 'Operated audiovisual systems for Nokia Arena\'s gaming hub: 40 high-performance PCs, console stations, and VR equipment, with technical support for 100+ weekly visitors.'
-  },
-  {
     id: 'onepress',
     role: 'Content Editor (Remote)',
     place: 'Onepress TV',
     period: '07/2024 – 12/2024',
     detail: 'Managed a remote editing pipeline for YouTube, Instagram, TikTok, Facebook, and LinkedIn, delivering 60+ finished videos a month.'
+  },
+  {
+    id: 'paidia',
+    role: 'Audiovisual Technician',
+    place: 'Paidia, Nokia Arena',
+    period: '12/2022 – 05/2023',
+    detail: 'Operated audiovisual systems for Nokia Arena\'s gaming hub: 40 high-performance PCs, console stations, and VR equipment, with technical support for 100+ weekly visitors.'
   }
 ];
 
@@ -90,7 +90,7 @@ const Home: React.FC = () => {
     "image": "https://joeyaudi.com/Media/Profile.jpg",
     "sameAs": [
       "https://www.instagram.com/joeyaudi2/",
-      "https://www.linkedin.com/in/joey-audi"
+      "https://www.linkedin.com/in/joeyaudi"
     ]
   };
 

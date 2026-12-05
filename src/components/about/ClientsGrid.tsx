@@ -11,11 +11,9 @@ interface Client {
 }
 
 const clients: Client[] = [
-  { name: 'Nokia Arena', logo: '/Media/Logos/nokia_arena.png', whiteOnly: true },
-  { name: 'Tampere University', logo: '/Media/Logos/tampere_university.png' },
-  { name: 'Onepress TV', logo: '/Media/Logos/onepress_tv.jpg', noInvert: true },
   { name: 'CLINT', logo: '/Media/Logos/clint.png', noInvert: true },
-  { name: 'GGLeap', logo: '/Media/Logos/ggleap.png', hasWhiteElements: true },
+  { name: 'Onepress TV', logo: '/Media/Logos/onepress_tv.jpg', noInvert: true },
+  { name: 'Nokia Arena', logo: '/Media/Logos/nokia_arena.png', whiteOnly: true },
 ];
 
 const ClientsGrid: React.FC<{ title?: string }> = ({ title = 'Clients & Collaborations' }) => {

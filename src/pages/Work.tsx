@@ -4,36 +4,80 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import SEO from '../components/SEO';
 import PortfolioBrowser from '../components/portfolio/PortfolioBrowser';
 import Timeline from '../components/about/Timeline';
-import { featuredPortfolioIds, portfolioItems } from '../data/portfolioData';
+import { portfolioItems } from '../data/portfolioData';
 import styles from './Portfolio.module.css';
 import homeStyles from './Home.module.css';
 
 const Work: React.FC = () => {
   useScrollAnimation();
 
-  const orderedItems = useMemo(() => {
-    const featured = featuredPortfolioIds
+  const groups = useMemo(() => {
+    const byId = (ids: string[]) => ids
       .map(id => portfolioItems.find(item => item.id === id))
       .filter((item): item is NonNullable<typeof item> => Boolean(item));
-    const rest = portfolioItems.filter(item => !featuredPortfolioIds.includes(item.id));
-    return [...featured, ...rest];
+
+    const clientIds = [
+      'minecraft-sitsit',
+      'clint-cruise',
+      'nokia-arena-operations',
+      'ioana-model-photoshoot'
+    ];
+    const researchIds = ['virtual-production-research'];
+    const courseworkIds = [
+      'animation-showreel',
+      'vfx-drone-test',
+      'chocolate-fondant',
+      'wine-hack',
+      'goodbye-animation',
+      'army-classic-animation',
+      'crossyroad-characters',
+      'martian-hat',
+      'post-apocalyptic',
+      'photo-manipulation',
+      'mountain-environment'
+    ];
+    const used = new Set([...clientIds, ...researchIds, ...courseworkIds]);
+    const leftovers = portfolioItems.filter(item => !used.has(item.id));
+
+    return [
+      {
+        id: 'client-work',
+        title: 'Client and event work',
+        items: byId(clientIds)
+      },
+      {
+        id: 'research',
+        title: 'Research',
+        items: byId(researchIds)
+      },
+      {
+        id: 'coursework',
+        title: 'Coursework and tests',
+        items: [...byId(courseworkIds), ...leftovers]
+      }
+    ];
   }, []);
 
   return (
     <div className={styles.page}>
       <SEO
         title="Work"
-        description="Selected work and the rest of it. Events, video, photography, and school projects by Joey Audi."
+        description="Client and event work, the virtual production thesis, and coursework by Joey Audi."
       />
       <div className="container">
         <h1 className="section-title">Work</h1>
         <div className={styles.portfolioIntro}>
           <p>
-            Work from professional projects and academic assignments in audiovisual production, event branding, video, and 3D rendering. The first four are also on the front page.
+            Client and event work first, then the thesis, then coursework and tests.
           </p>
         </div>
 
-        <PortfolioBrowser items={orderedItems} />
+        {groups.map(group => (
+          <section key={group.id} className={homeStyles.section} aria-labelledby={group.id}>
+            <h2 id={group.id} className="section-title">{group.title}</h2>
+            <PortfolioBrowser items={group.items} />
+          </section>
+        ))}
 
         <p className={homeStyles.moreLink}>
           <a href="https://www.instagram.com/joeyaudi2/" target="_blank" rel="noopener noreferrer">

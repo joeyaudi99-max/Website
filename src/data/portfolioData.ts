@@ -370,10 +370,10 @@ export const portfolioItems: PortfolioItem[] = [
 ];
 
 export const featuredPortfolioIds = [
+  'minecraft-sitsit',
   'nokia-arena-operations',
-  'ioana-model-photoshoot',
   'virtual-production-research',
-  'minecraft-sitsit'
+  'ioana-model-photoshoot'
 ];
 
 export const portfolioFilters = [
