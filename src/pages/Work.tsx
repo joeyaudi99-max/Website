@@ -16,10 +16,13 @@ const Work: React.FC = () => {
       .map(id => portfolioItems.find(item => item.id === id))
       .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-    const workplaceIds = ['nokia-arena-operations'];
-    const studentEventIds = ['minecraft-sitsit', 'clint-cruise'];
-    const photoIds = ['ioana-model-photoshoot'];
-    const researchIds = ['virtual-production-research'];
+    const selectedIds = [
+      'nokia-arena-operations',
+      'minecraft-sitsit',
+      'clint-cruise',
+      'ioana-model-photoshoot',
+      'virtual-production-research'
+    ];
     const courseworkIds = [
       'animation-showreel',
       'vfx-drone-test',
@@ -33,29 +36,14 @@ const Work: React.FC = () => {
       'photo-manipulation',
       'mountain-environment'
     ];
-    const used = new Set([...workplaceIds, ...studentEventIds, ...photoIds, ...researchIds, ...courseworkIds]);
+    const used = new Set([...selectedIds, ...courseworkIds]);
     const leftovers = portfolioItems.filter(item => !used.has(item.id));
 
     return [
       {
-        id: 'workplace',
-        title: 'Nokia Arena',
-        items: byId(workplaceIds)
-      },
-      {
-        id: 'student-events',
-        title: 'Student events',
-        items: byId(studentEventIds)
-      },
-      {
-        id: 'photography',
-        title: 'Photography',
-        items: byId(photoIds)
-      },
-      {
-        id: 'research',
-        title: 'Research',
-        items: byId(researchIds)
+        id: 'selected',
+        title: '',
+        items: byId(selectedIds)
       },
       {
         id: 'coursework',
@@ -75,13 +63,13 @@ const Work: React.FC = () => {
         <h1 className="section-title">Work</h1>
         <div className={styles.portfolioIntro}>
           <p>
-            Nokia Arena first, then the student events, the portrait session, the thesis, and coursework.
+            Nokia Arena, the CLINT events, the portrait session, and the thesis. Coursework is after that.
           </p>
         </div>
 
         {groups.map(group => (
-          <section key={group.id} className={homeStyles.section} aria-labelledby={group.id}>
-            <h2 id={group.id} className="section-title">{group.title}</h2>
+          <section key={group.id} className={group.title ? homeStyles.section : undefined} aria-labelledby={group.title ? group.id : undefined}>
+            {group.title ? <h2 id={group.id} className="section-title">{group.title}</h2> : null}
             <PortfolioBrowser items={group.items} />
           </section>
         ))}

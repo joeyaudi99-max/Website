@@ -24,10 +24,10 @@ const staticPages = [
   {
     path: 'work',
     title: 'Work | Joey Audi',
-    description: 'Nokia Arena, student events at CLINT, a portrait session, the thesis, and coursework by Joey Audi.',
+    description: 'Nokia Arena, CLINT events, a portrait session, the thesis, and coursework by Joey Audi.',
     heading: 'Work',
     paragraphs: [
-      'Nokia Arena first, then the student events, the portrait session, the thesis, and coursework.',
+      'Nokia Arena, the CLINT events, the portrait session, and the thesis. Coursework is after that.',
       'Email: contact@joeyaudi.com'
     ]
   }
