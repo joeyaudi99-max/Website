@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './CaseStudyModal.module.css';
 
@@ -23,6 +24,7 @@ interface CaseStudyModalProps {
 
 const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseStudy }) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const images = caseStudy?.images ?? [];
 
@@ -46,9 +48,66 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
     if (!isOpen) setLightboxIndex(null);
   }, [isOpen]);
 
+  // Keep the card on the viewport. Scrolling the page, or past the card, closes it.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const content = contentRef.current;
+    const startY = window.scrollY;
+    let armed = false;
+    const armTimer = window.setTimeout(() => {
+      armed = true;
+    }, 400);
+    const insideCard = (target: EventTarget | null) =>
+      !!content && target instanceof Node && content.contains(target);
+
+    const onWheel = (event: WheelEvent) => {
+      if (!armed || lightboxIndex !== null) return;
+      const card = contentRef.current;
+      if (!card || !insideCard(event.target)) {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      const atTop = card.scrollTop <= 0;
+      const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 1;
+      const scrollingPastCard = (event.deltaY < 0 && atTop) || (event.deltaY > 0 && atBottom);
+      if (scrollingPastCard) {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!armed || lightboxIndex !== null) return;
+      if (!insideCard(event.target)) {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    const onScroll = (event: Event) => {
+      if (!armed || lightboxIndex !== null) return;
+      if (insideCard(event.target)) return;
+      if (Math.abs(window.scrollY - startY) < 4) return;
+      onClose();
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
+    window.addEventListener('scroll', onScroll, true);
+
+    return () => {
+      window.clearTimeout(armTimer);
+      window.removeEventListener('wheel', onWheel, { capture: true } as EventListenerOptions);
+      window.removeEventListener('touchmove', onTouchMove, { capture: true } as EventListenerOptions);
+      window.removeEventListener('scroll', onScroll, true);
+    };
+  }, [isOpen, onClose, lightboxIndex]);
+
   if (!caseStudy) return null;
 
-  return (
+  return createPortal(
     <>
       <AnimatePresence>
         {isOpen && (
@@ -60,6 +119,9 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
             onClick={onClose}
           >
             <motion.div
+              ref={contentRef}
+              role="dialog"
+              aria-modal="true"
               className={styles.modalContent}
               initial={{ opacity: 0, scale: 0.9, y: 50 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -94,22 +156,22 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
 
               <div className={styles.modalBody}>
                 <div className={styles.section}>
-                  <h3>What I was there to do</h3>
+                  <h3>Role</h3>
                   <p>{caseStudy.role}</p>
                 </div>
 
                 <div className={styles.section}>
-                  <h3>The problem</h3>
+                  <h3>Challenge</h3>
                   <p>{caseStudy.challenge}</p>
                 </div>
 
                 <div className={styles.section}>
-                  <h3>What I did</h3>
+                  <h3>Solution</h3>
                   <p>{caseStudy.solution}</p>
                 </div>
 
                 <div className={styles.section}>
-                  <h3>What came of it</h3>
+                  <h3>Impact & Results</h3>
                   <ul className={styles.impactList}>
                     {caseStudy.impact.map((item, index) => (
                       <li key={index}>{item}</li>
@@ -118,7 +180,7 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
                 </div>
 
                 <div className={styles.section}>
-                  <h3>Tools</h3>
+                  <h3>Tools & Technologies</h3>
                   <div className={styles.toolsList}>
                     {caseStudy.tools.map((tool, index) => (
                       <span key={index} className={styles.toolBadge}>{tool}</span>
@@ -135,7 +197,7 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
                       className={styles.thesisLink}
                     >
                       <i className="fas fa-book-open"></i>
-                      Read the thesis →
+                      Read Full Thesis →
                     </a>
                   </div>
                 )}
@@ -209,7 +271,8 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </>,
+    document.body
   );
 };
 

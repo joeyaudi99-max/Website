@@ -29,8 +29,7 @@ const Work: React.FC = () => {
         <h1 className="section-title">Work</h1>
         <div className={styles.portfolioIntro}>
           <p>
-            The first four are the same ones on the front page. After that it's the cruise branding,
-            school films, renders, and tests. If you only have a minute, the front page is enough.
+            Work from professional projects and academic assignments in audiovisual production, event branding, video, and 3D rendering. The first four are also on the front page.
           </p>
         </div>
 
@@ -38,7 +37,7 @@ const Work: React.FC = () => {
 
         <p className={homeStyles.moreLink}>
           <a href="https://www.instagram.com/joeyaudi2/" target="_blank" rel="noopener noreferrer">
-            More day-to-day stuff is on Instagram
+            Follow my work on Instagram
           </a>
         </p>
 
@@ -46,9 +45,7 @@ const Work: React.FC = () => {
           <h2 id="background-title" className="section-title">Background</h2>
           <div className={styles.portfolioIntro}>
             <p>
-              Jobs first, then school. GraalOnline is old, from before Finland.
-              The economics degree is older than that. I kept both because the support work
-              and the budgets still show up in the events.
+              Roles and studies, from recent work back through film school and earlier experience.
             </p>
           </div>
           <Timeline />

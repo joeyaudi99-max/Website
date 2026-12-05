@@ -13,22 +13,22 @@ const staticPages = [
   {
     path: '',
     title: 'Joey Audi — Audiovisual marketing and events',
-    description: 'Audiovisual marketing and events. Videos, branding, and live events. Based in Tampere. English, Arabic, and French.',
+    description: 'Audiovisual marketing, brand development, and live events. Based in Tampere. Fluent in English, Arabic, and French.',
     heading: 'Joey Audi',
     paragraphs: [
-      'I do the videos, the branding, and the events those things are for.',
-      'At Onepress I cut 60+ videos a month across five channels. At CLINT I ran 30+ events a year, including nights for about 600 people, and brought in €9,000 in sponsorships. Before that I did the AV at Paidia, the gaming floor in Nokia Arena.',
-      "I'm in Tampere. I speak English, Arabic, and French. Email: contact@joeyaudi.com"
+      'I bring a visual storyteller\'s perspective to digital marketing, brand development, and live events.',
+      'I have coordinated international events for up to 600 people, secured €9,000 in sponsorships, and produced 60+ videos a month across five social channels.',
+      'Based in Tampere, Finland. Fluent in English, Arabic, and French. Email: contact@joeyaudi.com'
     ]
   },
   {
     path: 'work',
     title: 'Work | Joey Audi',
-    description: 'Selected work and the rest of it. Events, video, photography, and school projects by Joey Audi.',
+    description: 'Professional and academic work in audiovisual production, event branding, video, and 3D rendering.',
     heading: 'Work',
     paragraphs: [
-      'The first four pieces are Nokia Arena, a portrait session with Ioana, the virtual production thesis, and a Minecraft sitsit for CLINT.',
-      'After that: cruise branding, school films, renders, and tests. Jobs and school are further down the page.',
+      'Work from professional projects and academic assignments in audiovisual production, event branding, video, and 3D rendering.',
+      'The first four pieces are also on the front page. Experience and education follow the projects.',
       'Email: contact@joeyaudi.com'
     ]
   }

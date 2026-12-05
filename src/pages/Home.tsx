@@ -18,24 +18,24 @@ const ParticleBackground = lazy(() => import('../components/effects/ParticleBack
 const experience = [
   {
     id: 'clint',
-    role: 'Vice-chairman and event coordinator',
-    place: 'CLINT, Tampere',
-    period: '2023–2025',
-    detail: '30+ events a year. The big nights were about 600 people. Sponsorships for the year came to €9,000.'
+    role: 'Vice-Chairman & Event Coordinator',
+    place: 'Club International Tampere (CLINT)',
+    period: '12/2023 – 12/2025',
+    detail: 'Secured €9,000 in annual sponsorships and coordinated 30+ events for up to 600 international students. Led a volunteer team of 30 and managed the full event lifecycle.'
   },
   {
     id: 'paidia',
-    role: 'Audiovisual technician',
+    role: 'Audiovisual Technician',
     place: 'Paidia, Nokia Arena',
-    period: '2022–2023',
-    detail: 'The gaming floor. 40 PCs, VR, consoles, and the graphics and video we posted. About 100 visitors a week.'
+    period: '12/2022 – 05/2023',
+    detail: 'Operated audiovisual systems for Nokia Arena\'s gaming hub: 40 high-performance PCs, console stations, and VR equipment, with technical support for 100+ weekly visitors.'
   },
   {
     id: 'onepress',
-    role: 'Content editor',
-    place: 'Onepress TV, remote',
-    period: '2024',
-    detail: '60+ videos a month for YouTube, Instagram, TikTok, Facebook, and LinkedIn.'
+    role: 'Content Editor (Remote)',
+    place: 'Onepress TV',
+    period: '07/2024 – 12/2024',
+    detail: 'Managed a remote editing pipeline for YouTube, Instagram, TikTok, Facebook, and LinkedIn, delivering 60+ finished videos a month.'
   }
 ];
 
@@ -98,7 +98,7 @@ const Home: React.FC = () => {
     <div className={styles.page}>
       <SEO
         title="Joey Audi — Audiovisual marketing and events"
-        description="Audiovisual marketing and events. Videos, branding, and live events. Based in Tampere. English, Arabic, and French."
+        description="Audiovisual marketing, brand development, and live events. Based in Tampere. Fluent in English, Arabic, and French."
         type="profile"
         structuredData={structuredData}
       />
@@ -148,11 +148,11 @@ const Home: React.FC = () => {
               />
             </motion.div>
             <motion.p variants={staggerItem} className={styles.description}>
-              I do the videos, the branding, and the events those things are for.
-              At Onepress I cut 60+ videos a month across five channels. At CLINT I ran 30+ events a year,
-              including nights for about 600 people, and brought in €9,000 in sponsorships.
-              Before that I did the AV at Paidia, the gaming floor in Nokia Arena.
-              I'm in Tampere. I speak English, Arabic, and French.
+              I bring a visual storyteller's perspective to digital marketing, brand development, and live events.
+              From campaign materials and multi-platform video to the nights themselves, I work hands-on.
+              I have coordinated international events for up to 600 people, secured €9,000 in sponsorships,
+              and produced 60+ videos a month across five social channels. Based in Tampere, Finland.
+              Fluent in English, Arabic, and French.
             </motion.p>
             <motion.p variants={staggerItem} className={styles.tools}>
               Premiere Pro, After Effects, Photoshop, Illustrator, Blender, DaVinci Resolve, Unreal Engine
@@ -162,21 +162,21 @@ const Home: React.FC = () => {
 
         <StatsCounter items={highlightStats} />
 
-        <ClientsGrid title="Places I've worked with" />
+        <ClientsGrid title="Clients & Collaborations" />
 
         <section className={styles.section} aria-labelledby="selected-work-title">
           <h2 id="selected-work-title" className="section-title">Selected work</h2>
           <p className={styles.sectionLead}>
-            These four are the ones I'd send over first.
+            Professional and academic work across audiovisual production, event branding, and video. These four are the place to start.
           </p>
           <PortfolioBrowser items={featured} />
           <p className={styles.moreLink}>
-            <Link to="/work">The rest of the work</Link>
+            <Link to="/work">View the full portfolio</Link>
           </p>
         </section>
 
         <section className={styles.section} id="experience" aria-labelledby="experience-title">
-          <h2 id="experience-title" className="section-title">Where I've done it</h2>
+          <h2 id="experience-title" className="section-title">Experience</h2>
           <div className={styles.experienceList}>
             {experience.map(job => (
               <article key={job.id} className={styles.experienceItem}>
@@ -190,14 +190,14 @@ const Home: React.FC = () => {
             ))}
           </div>
           <p className={styles.moreLink}>
-            <Link to="/work#background">School, and the earlier jobs</Link>
+            <Link to="/work#background">Experience and education</Link>
           </p>
         </section>
 
         <section className={styles.section} id="contact" aria-labelledby="contact-title">
           <h2 id="contact-title" className="section-title">Get in touch</h2>
           <p className={styles.sectionLead}>
-            I'm looking for full-time work. Tampere is home. Remote is fine. Email is the fastest way.
+            I'm currently seeking full-time opportunities in audiovisual marketing, event coordination, and video content. Based in Tampere, Finland (EET). Email is the most direct way to reach me.
           </p>
           <div className={styles.contactRow}>
             <a href="mailto:contact@joeyaudi.com">contact@joeyaudi.com</a>

@@ -204,7 +204,7 @@ const PortfolioItem: React.FC<PortfolioItemProps> = ({ item, onImageClick, onCas
             onClick={() => onCaseStudyClick?.(item.id)}
           >
             <i className="fas fa-file-alt"></i>
-            More on this one
+            View Full Case Study
           </button>
         )}
         <div className={styles.portfolioTags}>
