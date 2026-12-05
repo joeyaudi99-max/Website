@@ -32,16 +32,17 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
   const cardY = useTransform([enter, pull], ([entered, pulled]) => {
     const open = Number(entered);
     const dragged = Number(pulled);
-    return (1 - open) * 28 + dragged * 0.34;
+    // Scroll down moves the card up, the same way a page scrolls.
+    return (1 - open) * 28 - dragged * 0.38;
   });
   const cardOpacity = useTransform([enter, pull], ([entered, pulled]) => {
     const open = Number(entered);
-    const fade = 1 - Math.min(Math.abs(Number(pulled)) / DISMISS_THRESHOLD, 1) * 0.82;
+    const fade = 1 - Math.min(Math.abs(Number(pulled)) / (DISMISS_THRESHOLD + 140), 1);
     return open * fade;
   });
   const shadeOpacity = useTransform([enter, pull], ([entered, pulled]) => {
     const open = Number(entered);
-    const fade = 1 - Math.min(Math.abs(Number(pulled)) / DISMISS_THRESHOLD, 1) * 0.55;
+    const fade = 1 - Math.min(Math.abs(Number(pulled)) / (DISMISS_THRESHOLD + 140), 1) * 0.85;
     return open * fade;
   });
 
@@ -77,24 +78,28 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
     return () => controls.stop();
   }, [isOpen, enter, pull, caseStudy?.id]);
 
-  // A short scroll tugs the card. It eases back if you stop, and fades out only after some travel.
+  // Scroll down carries the card upward. A pause eases it back. It only leaves after a longer travel.
   useEffect(() => {
     if (!isOpen) return;
 
     const content = contentRef.current;
     let armed = false;
     let closing = false;
-    let pullAmount = 0;
-    let releaseTimer = 0;
-    let releaseAnim: { stop: () => void } | null = null;
+    let touching = false;
+    let target = 0;
+    let shown = 0;
+    let raf = 0;
+    let idleTimer = 0;
     let lastTouchY = 0;
+    let lastDelta = 0;
+    let lastPointerAt = 0;
     let lastScrollY = window.scrollY;
     const armTimer = window.setTimeout(() => {
       armed = true;
     }, 350);
 
-    const insideCard = (target: EventTarget | null) =>
-      !!content && target instanceof Node && content.contains(target);
+    const insideCard = (targetNode: EventTarget | null) =>
+      !!content && targetNode instanceof Node && content.contains(targetNode);
 
     const wheelPixels = (event: WheelEvent) => {
       if (event.deltaMode === 1) return event.deltaY * 16;
@@ -102,57 +107,62 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
       return event.deltaY;
     };
 
-    const stopRelease = () => {
-      releaseAnim?.stop();
-      releaseAnim = null;
-      window.clearTimeout(releaseTimer);
+    const tick = () => {
+      const diff = target - shown;
+      const returning = !closing && target === 0;
+      const rate = closing ? 0.22 : returning ? 0.28 : 0.2;
+      shown += diff * rate;
+      if (Math.abs(diff) < 0.6) shown = target;
+      pull.set(shown);
+      if (Math.abs(target - shown) >= 0.6) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      raf = 0;
+      if (closing) onClose();
     };
 
-    const syncPull = (next: number) => {
-      pullAmount = next;
-      pull.set(next);
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
-    const finishClose = () => {
+    const easeHome = () => {
+      if (closing) return;
+      target = 0;
+      kick();
+    };
+
+    const beginClose = () => {
       if (closing) return;
       closing = true;
-      stopRelease();
-      const direction = pullAmount >= 0 ? 1 : -1;
-      releaseAnim = animate(pull, direction * (DISMISS_THRESHOLD + 90), {
-        duration: 0.34,
-        ease: [0.22, 1, 0.36, 1],
-        onUpdate: (value) => {
-          pullAmount = value;
-        },
-        onComplete: () => onClose()
-      });
+      window.clearTimeout(idleTimer);
+      const direction = target >= 0 ? 1 : -1;
+      target = direction * (DISMISS_THRESHOLD + 140);
+      kick();
+      window.setTimeout(() => onClose(), 460);
     };
 
-    const scheduleRelease = () => {
-      window.clearTimeout(releaseTimer);
-      releaseTimer = window.setTimeout(() => {
-        if (closing) return;
-        releaseAnim = animate(pull, 0, {
-          type: 'spring',
-          stiffness: 260,
-          damping: 28,
-          onUpdate: (value) => {
-            pullAmount = value;
-          }
-        });
-      }, 160);
+    const scheduleIdle = () => {
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        if (!touching) easeHome();
+      }, 320);
     };
 
     const addPull = (delta: number) => {
       if (!armed || closing || lightboxIndex !== null || delta === 0) return;
-      stopRelease();
-      const next = Math.max(-DISMISS_THRESHOLD * 1.2, Math.min(DISMISS_THRESHOLD * 1.2, pullAmount + delta));
-      syncPull(next);
-      if (Math.abs(next) >= DISMISS_THRESHOLD) {
-        finishClose();
+      window.clearTimeout(idleTimer);
+      lastPointerAt = performance.now();
+      lastDelta = delta;
+      // Continue from the card's current position so a pause does not snap it.
+      if (Math.abs(target - shown) > 10) target = shown;
+      target = Math.max(-DISMISS_THRESHOLD * 1.05, Math.min(DISMISS_THRESHOLD * 1.05, target + delta));
+      kick();
+      if (Math.abs(target) >= DISMISS_THRESHOLD) {
+        beginClose();
         return;
       }
-      scheduleRelease();
+      if (!touching) scheduleIdle();
     };
 
     const onWheel = (event: WheelEvent) => {
@@ -167,15 +177,14 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
       const atTop = card.scrollTop <= 0;
       const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 1;
       const pastEdge = (pixels < 0 && atTop) || (pixels > 0 && atBottom);
-      if (pastEdge) {
-        event.preventDefault();
-        addPull(pixels);
-      } else if (pullAmount !== 0) {
-        syncPull(0);
-      }
+      if (!pastEdge) return;
+      event.preventDefault();
+      addPull(pixels);
     };
 
     const onTouchStart = (event: TouchEvent) => {
+      touching = true;
+      window.clearTimeout(idleTimer);
       lastTouchY = event.touches[0]?.clientY ?? lastTouchY;
     };
 
@@ -196,6 +205,17 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
       addPull(delta);
     };
 
+    const onTouchEnd = () => {
+      touching = false;
+      if (closing) return;
+      const flung = Math.abs(target) > DISMISS_THRESHOLD * 0.62 && Math.sign(lastDelta) === Math.sign(target) && Math.abs(lastDelta) > 12;
+      if (flung) {
+        beginClose();
+        return;
+      }
+      easeHome();
+    };
+
     const onScroll = (event: Event) => {
       if (!armed || closing || lightboxIndex !== null) return;
       if (insideCard(event.target)) return;
@@ -203,21 +223,27 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
       const delta = nextY - lastScrollY;
       lastScrollY = nextY;
       if (Math.abs(delta) < 1) return;
+      if (performance.now() - lastPointerAt < 90) return;
       addPull(delta);
     };
 
     window.addEventListener('wheel', onWheel, { passive: false, capture: true });
     window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
     window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
+    window.addEventListener('touchend', onTouchEnd, { capture: true });
+    window.addEventListener('touchcancel', onTouchEnd, { capture: true });
     window.addEventListener('scroll', onScroll, true);
 
     return () => {
       closing = true;
       window.clearTimeout(armTimer);
-      stopRelease();
+      window.clearTimeout(idleTimer);
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('wheel', onWheel, { capture: true } as EventListenerOptions);
       window.removeEventListener('touchstart', onTouchStart, { capture: true } as EventListenerOptions);
       window.removeEventListener('touchmove', onTouchMove, { capture: true } as EventListenerOptions);
+      window.removeEventListener('touchend', onTouchEnd, { capture: true } as EventListenerOptions);
+      window.removeEventListener('touchcancel', onTouchEnd, { capture: true } as EventListenerOptions);
       window.removeEventListener('scroll', onScroll, true);
     };
   }, [isOpen, onClose, lightboxIndex, pull]);
