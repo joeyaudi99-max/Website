@@ -15,7 +15,6 @@ const clients: Client[] = [
   { name: 'Onepress TV', logo: '/Media/Logos/onepress_tv.jpg', noInvert: true },
   { name: 'Nokia Arena', logo: '/Media/Logos/nokia_arena.png', whiteOnly: true },
   { name: 'Tampere University', logo: '/Media/Logos/tampere_university.png' },
-  { name: 'Tampere University of Applied Sciences' },
 ];
 
 const ClientsGrid: React.FC<{ title?: string }> = ({ title = 'Clients & Collaborations' }) => {
