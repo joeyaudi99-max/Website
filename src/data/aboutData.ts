@@ -39,6 +39,12 @@ export interface Stat {
   label: string;
 }
 
+export const highlightStats: Stat[] = [
+  { count: 60, label: 'Videos I cut in a month' },
+  { count: 600, label: 'People at the biggest event' },
+  { count: 9000, label: 'Euros in sponsorships' }
+];
+
 export const stats: Stat[] = [
   {
     count: 30,

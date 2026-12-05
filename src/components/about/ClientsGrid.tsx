@@ -18,7 +18,7 @@ const clients: Client[] = [
   { name: 'GGLeap', logo: '/Media/Logos/ggleap.png', hasWhiteElements: true },
 ];
 
-const ClientsGrid: React.FC = () => {
+const ClientsGrid: React.FC<{ title?: string }> = ({ title = 'Clients & Collaborations' }) => {
   return (
     <div className={styles.clientsSection}>
       <motion.h3
@@ -28,7 +28,7 @@ const ClientsGrid: React.FC = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
       >
-        Clients & Collaborations
+        {title}
       </motion.h3>
       <motion.div
         className={styles.clientsGrid}

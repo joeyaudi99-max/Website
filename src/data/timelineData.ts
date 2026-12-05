@@ -10,61 +10,61 @@ export interface TimelineItem {
 
 export const timelineItems: TimelineItem[] = [
   {
-    id: 'paidia',
-    title: 'Audiovisual Technician',
-    company: 'Paidia - Tampere University, Nokia Arena',
-    location: 'Tampere, Finland',
-    period: '12/2022 - 05/2023',
-    description: 'Operated audiovisual systems for Nokia Arena\'s gaming hub, managing 40 high-performance gaming PCs optimized through GGLeap, console stations, and VR equipment. Created visual content using Adobe Creative Suite and provided technical support to 100+ weekly visitors.',
-    skills: ['Audiovisual Systems', 'Adobe Photoshop', 'Adobe Premiere Pro', 'Technical Support', 'VR Equipment']
-  },
-  {
-    id: 'onepress',
-    title: 'Content Editor (Remote)',
-    company: 'Onepress TV',
-    period: '07/2024 - 12/2024',
-    description: 'Managed remote video editing pipeline for multi-platform news distribution (YouTube, Instagram, TikTok, Facebook, LinkedIn), delivering 60+ finished videos monthly. Maintained consistent quality standards while meeting daily deadlines and coordinating with distributed team across multiple time zones.',
-    skills: ['Video Editing', 'Adobe Premiere Pro', 'Content Creation', 'Social Media', 'Remote Work']
-  },
-  {
     id: 'clint',
-    title: 'Vice-Chairman & Event Coordinator',
+    title: 'Vice-chairman and event coordinator',
     company: 'Club International Tampere (CLINT)',
     location: 'Tampere, Finland',
     period: '12/2023 - 12/2025',
-    description: 'Secured €9,000 in annual sponsorships and coordinated 30+ events for up to 600 international students. Led a volunteer team of 30, negotiated venue contracts, and managed complete event lifecycle from initial planning through post-event evaluation.',
+    description: 'We put on 30+ events a year for international students. The biggest nights were around 600 people. I led a crew of about 30 volunteers, talked to the venues, and sponsorships for the year came to €9,000.',
     skills: ['Event Coordination', 'Team Leadership', 'Sponsorship Management', 'Venue Negotiation', 'Budget Management']
   },
   {
-    id: 'graalonline',
-    title: 'Customer Support Agent (Remote)',
-    company: 'GraalOnline',
-    period: '01/2015 - 07/2018',
-    description: 'Provided community management and player support for online gaming platform with 3,000+ daily active users. Resolved technical and community issues, enforced platform guidelines, and communicated user feedback to development team.',
-    skills: ['Community Management', 'Customer Support', 'Technical Troubleshooting', 'Communication']
+    id: 'onepress',
+    title: 'Content editor (remote)',
+    company: 'Onepress TV',
+    period: '07/2024 - 12/2024',
+    description: 'I cut 60+ videos a month for YouTube, Instagram, TikTok, Facebook, and LinkedIn. Daily deadlines, and the rest of the team was in other time zones.',
+    skills: ['Video Editing', 'Adobe Premiere Pro', 'Content Creation', 'Social Media', 'Remote Work']
+  },
+  {
+    id: 'paidia',
+    title: 'Audiovisual technician',
+    company: 'Paidia, Tampere University, Nokia Arena',
+    location: 'Tampere, Finland',
+    period: '12/2022 - 05/2023',
+    description: 'AV for the gaming floor in Nokia Arena. 40 PCs on GGLeap, plus consoles and VR. I also made the graphics and video, and helped the people who came in. Around 100 visitors a week.',
+    skills: ['Audiovisual Systems', 'Adobe Photoshop', 'Adobe Premiere Pro', 'Technical Support', 'VR Equipment']
   },
   {
     id: 'bachelor',
-    title: 'Bachelor\'s Degree, Interactive Media and Game Production',
+    title: 'Bachelor\'s degree, Interactive Media and Game Production',
     company: 'Tampere University of Applied Sciences',
     period: '08/2021 - 07/2025',
-    description: 'Focused on interactive media, game production, and audiovisual storytelling through hands-on projects and collaborations.',
+    description: 'This is where the thesis, the showreel, and most of the 3D work come from. A lot of it was just making the thing and then figuring out why it broke.',
     skills: ['Interactive Media', '3D Modeling', 'Blender', 'Game Production', 'Virtual Production']
   },
   {
     id: 'film-education',
-    title: 'Education in Audiovisual Arts, Film and Cinema',
+    title: 'Audiovisual arts, film and cinema',
     company: 'Saint Joseph University of Beirut',
     period: '01/2018 - 12/2021',
-    description: 'Built foundations in film production, cinematography, and visual storytelling.',
+    description: 'Camera, editing, and the habit of thinking in shots. The marketing work later is still this, just pointed at a brand or a night out.',
     skills: ['Cinematography', 'Film Production', 'Visual Storytelling', 'Adobe After Effects']
   },
   {
+    id: 'graalonline',
+    title: 'Customer support (remote)',
+    company: 'GraalOnline',
+    period: '01/2015 - 07/2018',
+    description: 'Support for an online game, a few thousand people playing on a given day. I answered players, dealt with the messy reports, and sent the real bugs on to the developers. Early, but it\'s where I learned to write clearly when someone is annoyed.',
+    skills: ['Community Management', 'Customer Support', 'Technical Troubleshooting', 'Communication']
+  },
+  {
     id: 'economic-sciences',
-    title: 'Degree in Economic Sciences',
-    company: 'Collège Des Soeurs Du Rosaire - Mountazah',
+    title: 'Economics',
+    company: 'Collège Des Soeurs Du Rosaire, Mountazah',
     period: '01/2003 - 12/2017',
-    description: 'Learned analytical and organizational skills that support budgeting, planning, and sponsorship management for events.',
+    description: 'Less relevant than the film degree. Useful later, though. Budgets, sponsorship numbers, and not losing the thread of an event plan.',
     skills: ['Budget Management', 'Planning', 'Analytical Skills']
   }
 ];

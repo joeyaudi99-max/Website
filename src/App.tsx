@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { HelmetProvider } from 'react-helmet-async';
@@ -11,12 +11,8 @@ import styles from './App.module.css';
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import('./pages/Home'));
-const About = lazy(() => import('./pages/About'));
-const Portfolio = lazy(() => import('./pages/Portfolio'));
-const Contact = lazy(() => import('./pages/Contact'));
+const Work = lazy(() => import('./pages/Work'));
 
-// Lazy load heavy effect components to reduce initial bundle
-const LoadingScreen = lazy(() => import('./components/effects/LoadingScreen'));
 const BackToTop = lazy(() => import('./components/common/BackToTop'));
 const ToastContainer = lazy(() => import('react-toastify').then(module => ({ default: module.ToastContainer })));
 
@@ -38,21 +34,14 @@ function AnimatedRoutes() {
             <PageTransition><Home /></PageTransition>
           </Suspense>
         } />
-        <Route path="/about" element={
+        <Route path="/work" element={
           <Suspense fallback={<PageLoader />}>
-            <PageTransition><About /></PageTransition>
+            <PageTransition><Work /></PageTransition>
           </Suspense>
         } />
-        <Route path="/portfolio" element={
-          <Suspense fallback={<PageLoader />}>
-            <PageTransition><Portfolio /></PageTransition>
-          </Suspense>
-        } />
-        <Route path="/contact" element={
-          <Suspense fallback={<PageLoader />}>
-            <PageTransition><Contact /></PageTransition>
-          </Suspense>
-        } />
+        <Route path="/about" element={<Navigate to="/#experience" replace />} />
+        <Route path="/portfolio" element={<Navigate to="/work" replace />} />
+        <Route path="/contact" element={<Navigate to="/#contact" replace />} />
         {/* Catch-all route - redirect any unmatched paths to home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
@@ -60,28 +49,41 @@ function AnimatedRoutes() {
   );
 }
 
-function App() {
-  const [showLoading, setShowLoading] = useState(true);
-  const [isInteractive, setIsInteractive] = useState(false);
+function ScrollToHash() {
+  const { hash, pathname } = useLocation();
 
   useEffect(() => {
-    // Defer loading of heavy components until page is interactive
-    const timer = setTimeout(() => {
-      setIsInteractive(true);
-    }, 100);
-    return () => clearTimeout(timer);
-  }, []);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const id = decodeURIComponent(hash.slice(1));
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(id);
+      tries += 1;
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        window.clearInterval(timer);
+      } else if (tries > 30) {
+        window.clearInterval(timer);
+      }
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, [hash, pathname]);
 
+  return null;
+}
+
+function App() {
   return (
     <HelmetProvider>
       <ThemeProvider>
-        <Suspense fallback={<div />}>
-          {showLoading && <LoadingScreen onLoadingComplete={() => setShowLoading(false)} />}
-        </Suspense>
         <Router>
+          <ScrollToHash />
           <div className={styles.app}>
             <Suspense fallback={null}>
-              {isInteractive && <BackToTop />}
+              <BackToTop />
             </Suspense>
             <Navbar />
             <main className={styles.main}>

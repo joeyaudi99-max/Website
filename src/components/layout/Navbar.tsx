@@ -80,44 +80,12 @@ const Navbar: React.FC = () => {
             </li>
             <li>
               <Link 
-                to="/about" 
-                className={isActive('/about') ? styles.active : ''} 
+                to="/work" 
+                className={isActive('/work') ? styles.active : ''} 
                 onClick={closeMobileMenu}
               >
-                <span>About</span>
-                {isActive('/about') && (
-                  <motion.div 
-                    className={styles.activeIndicator}
-                    layoutId="activeIndicator"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-              </Link>
-            </li>
-            <li>
-              <Link 
-                to="/portfolio" 
-                className={isActive('/portfolio') ? styles.active : ''} 
-                onClick={closeMobileMenu}
-              >
-                <span>Portfolio</span>
-                {isActive('/portfolio') && (
-                  <motion.div 
-                    className={styles.activeIndicator}
-                    layoutId="activeIndicator"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-              </Link>
-            </li>
-            <li>
-              <Link 
-                to="/contact" 
-                className={isActive('/contact') ? styles.active : ''} 
-                onClick={closeMobileMenu}
-              >
-                <span>Contact</span>
-                {isActive('/contact') && (
+                <span>Work</span>
+                {isActive('/work') && (
                   <motion.div 
                     className={styles.activeIndicator}
                     layoutId="activeIndicator"

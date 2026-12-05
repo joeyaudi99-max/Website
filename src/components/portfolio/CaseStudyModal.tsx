@@ -94,22 +94,22 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
 
               <div className={styles.modalBody}>
                 <div className={styles.section}>
-                  <h3>Role</h3>
+                  <h3>What I was there to do</h3>
                   <p>{caseStudy.role}</p>
                 </div>
 
                 <div className={styles.section}>
-                  <h3>Challenge</h3>
+                  <h3>The problem</h3>
                   <p>{caseStudy.challenge}</p>
                 </div>
 
                 <div className={styles.section}>
-                  <h3>Solution</h3>
+                  <h3>What I did</h3>
                   <p>{caseStudy.solution}</p>
                 </div>
 
                 <div className={styles.section}>
-                  <h3>Impact & Results</h3>
+                  <h3>What came of it</h3>
                   <ul className={styles.impactList}>
                     {caseStudy.impact.map((item, index) => (
                       <li key={index}>{item}</li>
@@ -118,7 +118,7 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
                 </div>
 
                 <div className={styles.section}>
-                  <h3>Tools & Technologies</h3>
+                  <h3>Tools</h3>
                   <div className={styles.toolsList}>
                     {caseStudy.tools.map((tool, index) => (
                       <span key={index} className={styles.toolBadge}>{tool}</span>
@@ -135,7 +135,7 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose, caseSt
                       className={styles.thesisLink}
                     >
                       <i className="fas fa-book-open"></i>
-                      Read Full Thesis →
+                      Read the thesis →
                     </a>
                   </div>
                 )}
